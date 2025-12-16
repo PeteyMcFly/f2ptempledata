@@ -6,6 +6,7 @@ from matplotlib.offsetbox import OffsetImage, AnnotationBbox
 import os
 import matplotlib.patheffects as path_effects
 import time
+import cairosvg
 
 playerlist = [
     # "MakingTiaras",
@@ -38,6 +39,7 @@ playerlist = [
     # "Danspotatoe",
     # "Coldfingers3",
     # "Eirerie",
+    "itz a loner"
 ]
 
 for x in playerlist:
@@ -60,6 +62,38 @@ for x in playerlist:
 
     titles = soup.find_all("a", class_="skill-link")
     rank = titles[0].text
+    iconcontainer = soup.find("div", class_="temple-comp-icon-container")
+    titles = [img.get("title") for img in iconcontainer.find_all("img")]
+    statdisplay = soup.find("div", class_="stat-display")
+    ehptype = statdisplay.get_text(separator="\n", strip=True).splitlines()[0].replace("EHP-", "")
+
+    if "justify" in titles:
+        print("found!!!!!!!!!")
+    
+    print(titles)
+
+    acctypelist = {
+        'Iron Man': 'Ironman',
+        'Hardcore Iron Man': 'Hardcore Ironman',
+        'Ultimate Iron Man': 'Ultimate Ironman',
+        'Group Iron Man': 'Group Ironman'
+    }
+
+    acctype = ''
+
+    for key in acctypelist:
+        print(key)
+        if key in titles:
+            acctype = acctypelist[key]
+    
+    if 'Level-3' in titles:
+        finalacctype = 'Level 3 ' + acctype
+    else:
+        finalacctype = acctype
+
+
+    print(ehptype)
+    print(finalacctype)
     print(rank)
 
     header_info = {
@@ -138,9 +172,15 @@ for x in playerlist:
     )
     fig.suptitle(header_text, fontsize=12, weight="bold", y=0.95, color="white")
 
-    ax.text(0.5, 0.98,
-        f"F2P Rank: {header_info['F2P Rank']}",
-        ha="center", va="bottom", fontsize=14, weight="bold", color="white",
+    ax.text(0.33, 0.96,
+        f"F2P Rank: {header_info['F2P Rank']}\n EHP type: {ehptype}",
+        ha="center", va="bottom", fontsize=9, weight="bold", color="white",
+        bbox=dict(facecolor="red", alpha=0.6, boxstyle="round,pad=0.3"),
+        transform=ax.transAxes)
+    
+    ax.text(0.67, 0.96,
+        f"Account Type:\n {finalacctype}",
+        ha="center", va="bottom", fontsize=9, weight="bold", color="white",
         bbox=dict(facecolor="red", alpha=0.6, boxstyle="round,pad=0.3"),
         transform=ax.transAxes)
 
@@ -157,6 +197,43 @@ for x in playerlist:
                                 frameon=False)
             ax.add_artist(ab)
             starting_y = starting_y - 0.0520
+
+    acctypeiconlist = {
+        'Ironman': 'Ironman_badge.png',
+        'Hardcore Ironman': 'Hardcore_badge.png',
+        'Ultimate Ironman': 'Ultimate_badge.png',
+        'Group Ironman': 'gim_badge.png'
+    }
+
+    for key, value in acctypeiconlist.items():
+        print(key)
+        if key in finalacctype:
+            print(value)
+            print('@@@@@@@@@@')
+            img_path = "icons/" + value  # replace with your image file
+            if os.path.exists(img_path):
+                img = plt.imread(img_path)
+                imagebox = OffsetImage(img, zoom=1.1)  # zoom controls size
+
+                # (0.5, 0.95) is the position in axes fraction (centered at top)
+                ab = AnnotationBbox(imagebox, (0.86, 1.02),
+                                    xycoords='axes fraction',
+                                    frameon=False)
+                ax.add_artist(ab)
+        if 'Level 3' in finalacctype:
+            img_path = "icons/3_badge.svg" # replace with your image file
+            png_path = "icons/3_badge.png"
+            cairosvg.svg2png(url=img_path, write_to=png_path)
+            if os.path.exists(png_path):
+                img = plt.imread(png_path)
+                imagebox = OffsetImage(img, zoom=0.03)  # zoom controls size
+
+                # (0.5, 0.95) is the position in axes fraction (centered at top)
+                ab = AnnotationBbox(imagebox, (0.9, 1.018),
+                                    xycoords='axes fraction',
+                                    frameon=False)
+                ax.add_artist(ab)
+
 
     # --- Save to PNG ---
     plt.savefig("skills_table.png", dpi=300, bbox_inches="tight")
