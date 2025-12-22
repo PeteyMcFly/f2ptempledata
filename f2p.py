@@ -9,37 +9,46 @@ import time
 import cairosvg
 
 playerlist = [
-    # "MakingTiaras",
-    # "Powzor",
-    # "Key Basher",
-    # "Sexychocolat",
-    # "iObY L3qNDi",
-    # "Vaivada",
-    # "SQWEEZY",
-    # "Bald Unne",
-    # "Euux",
-    # "Teace",
-    # "ActualHorn",
-    # "Uim Iodiin",
-    # "Janne Ahonen",
-    # "F2PKnoedaway",
-    # "F2P Agil",
-    # "Frogmask",
-    # "Nicewario",
-    # "Helplessbob",
-    # "Ironagnusdei",
-    # "Bonecreep",
-    # "Minlvlskilla",
-    # "Quthalos",
-    # "Suckonthis4",
-    # "DJ9",
-    # "H0LEY SHEET",
-    # "400 Jay",
-    # "Romans Ch 12",
-    # "Danspotatoe",
-    # "Coldfingers3",
-    # "Eirerie",
-    "itz a loner"
+    "MakingTiaras",
+    "Powzor",
+    "Key Basher",
+    "Sexychocolat",
+    "teddyfeaces",
+    "Vaivada",
+    "SQWEEZY",
+    "Bald Unne",
+    "uim chummy",
+    "Teace",
+    "Lisciafael",
+    "Ugly 0gres",
+    "Fanfare 2",
+    "4ever 10hp",
+    "3 2 1",
+    "ActualHorn",
+    "Freckled Dad",
+    "Janne Ahonen",
+    "F2PKnoedaway",
+    "F2P Agil",
+    "400 Jay",
+    "Romans ch 12",
+    "Danspotatoe",
+    "Coldfingers3",
+    "Eirerie",
+    "Frogmask",
+    "Nicewario",
+    "Helplessbob",
+    "Ironagnusdei",
+    "Bonecreep",
+    "I have boob",
+    "Few Word",
+    "Ui Bino",
+    "F2p1skillaat",
+    "osaatfree",
+    "Minlvlskilla",
+    "Quthalos",
+    "Suckonthis4",
+    "DJ9",
+    "H0LEY SHEET"
 ]
 
 for x in playerlist:
@@ -85,6 +94,9 @@ for x in playerlist:
         print(key)
         if key in titles:
             acctype = acctypelist[key]
+
+    if acctype == '':
+        acctype = 'Reg'
     
     if 'Level-3' in titles:
         finalacctype = 'Level 3 ' + acctype
@@ -168,7 +180,6 @@ for x in playerlist:
     header_text = (
         f"Username: {header_info['Username']}   "
         f"Country: {header_info['Country']}   "
-        f"Clan: {header_info['Clan Preference']}"
     )
     fig.suptitle(header_text, fontsize=12, weight="bold", y=0.95, color="white")
 
@@ -216,7 +227,7 @@ for x in playerlist:
                 imagebox = OffsetImage(img, zoom=1.1)  # zoom controls size
 
                 # (0.5, 0.95) is the position in axes fraction (centered at top)
-                ab = AnnotationBbox(imagebox, (0.86, 1.02),
+                ab = AnnotationBbox(imagebox, (0.88, 1.0),
                                     xycoords='axes fraction',
                                     frameon=False)
                 ax.add_artist(ab)
@@ -229,18 +240,18 @@ for x in playerlist:
                 imagebox = OffsetImage(img, zoom=0.03)  # zoom controls size
 
                 # (0.5, 0.95) is the position in axes fraction (centered at top)
-                ab = AnnotationBbox(imagebox, (0.9, 1.018),
+                ab = AnnotationBbox(imagebox, (0.94, 0.998),
                                     xycoords='axes fraction',
                                     frameon=False)
                 ax.add_artist(ab)
 
 
     # --- Save to PNG ---
-    plt.savefig("skills_table.png", dpi=300, bbox_inches="tight")
+    plt.savefig(name + "_skills_table.png", dpi=300, bbox_inches="tight")
     plt.show()
 
     plt.close()  # close the figure when done
 
-    time.sleep(1)
+    time.sleep(6)
 
 
